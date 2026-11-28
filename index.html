@@ -7,6 +7,8 @@
             $(function(){
                 let liczbaWylosowana;
                 let proby = 0;
+
+                //Wybieranie jak duży ma być przedział na podstawie poziomu trudności
                 $("#trudnosc").change(function(){
                     let trudnosc = $("#trudnosc").val();
 
@@ -23,6 +25,7 @@
                     let liczbaOdUzytkownika = $("#liczbaOdUzytkownika").val();
                     let trudnosc = $("#trudnosc").val();
 
+                    //Czy wprowadzona liczba jest poprawna
                     if(liczbaOdUzytkownika === ""){
                         alert("Pole nie może być puste");
                     } else if(isNaN(liczbaOdUzytkownika)){
@@ -33,7 +36,7 @@
                         alert("Musisz podać liczbę w przedziale od 1 do 50");
                     } else if(trudnosc == "trudny" && (liczbaOdUzytkownika < 1 || liczbaOdUzytkownika > 100)){
                         alert("Musisz podać liczbę w przedziale od 1 do 100");
-                    } else {
+                    } else { //Działanie zgadywania liczby
                         if(liczbaOdUzytkownika > liczbaWylosowana){
                             $("#podpowiedz").text("Liczba " + liczbaOdUzytkownika + " jest za duża")
                             $("#listaProb").prepend("<li>˅  " + liczbaOdUzytkownika + " - Za dużo" + "</li>");
@@ -55,6 +58,7 @@
                     $("#liczbaOdUzytkownika").val("");
                 });
 
+                //Działanie przycisku nowaGra
                 $("#nowaGra").click(function(){
                     $("#sprawdz").removeAttr("disabled");
                     $("#liczbaOdUzytkownika").removeAttr("disabled");
