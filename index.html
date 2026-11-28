@@ -42,9 +42,12 @@
                             proby++;
                         }else{
                             proby++;
+                            $("#listaProb").prepend("<li>" + liczbaOdUzytkownika + " - Prawidłowa liczba!" + "</li>");
                             $("#wygrana").text("Brawo! Zgadłeś w " + proby + " próbach");
-                        }
-                    }
+                            $("#sprawdz").attr("disabled", "disabled");
+                            $("#liczbaOdUzytkownika").attr("disabled", "disabled");
+                        };
+                    };
                 });
             });
         </script>
