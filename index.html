@@ -35,13 +35,16 @@
                         alert("Musisz podać liczbę w przedziale od 1 do 100");
                     } else {
                         if(liczbaOdUzytkownika > liczbaWylosowana){
-                            $("#listaProb").prepend("<li>" + liczbaOdUzytkownika + " - Za duża" + "</li>");
+                            $("#podpowiedz").text("Liczba " + liczbaOdUzytkownika + " jest za duża")
+                            $("#listaProb").prepend("<li>˅  " + liczbaOdUzytkownika + " - Za dużo" + "</li>");
                             proby++;
                         }else if (liczbaOdUzytkownika < liczbaWylosowana){
-                            $("#listaProb").prepend("<li>" + liczbaOdUzytkownika + " - Za mała" + "</li>");
+                            $("#podpowiedz").text("Liczba " + liczbaOdUzytkownika + " jest za mała")
+                            $("#listaProb").prepend("<li>˄  " + liczbaOdUzytkownika + " - Za mało" + "</li>");
                             proby++;
                         }else{
                             proby++;
+                            $("#podpowiedz").text("")
                             $("#listaProb").prepend("<li>" + liczbaOdUzytkownika + " - Prawidłowa liczba!" + "</li>");
                             $("#wygrana").text("Brawo! Zgadłeś w " + proby + " próbach");
                             $("#sprawdz").attr("disabled", "disabled");
@@ -98,6 +101,7 @@
             text-align: left;
             list-style-position: inside;
             padding-left: 110px;
+            list-style: none;
         }
     </style>
     <body>
@@ -114,6 +118,8 @@
             <br>
             <button id="sprawdz">Sprawdz</button>
             <button id="nowaGra" disabled>Nowa Gra</button>
+            <br>
+            <p id="podpowiedz"></p>
             <br>
             <h3 id="wygrana"></h3>
             <br>
