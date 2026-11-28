@@ -16,7 +16,7 @@
                         liczbaWylosowana = Math.floor(Math.random() * 50) + 1;
                     }else{
                         liczbaWylosowana = Math.floor(Math.random() * 100) + 1;
-                    };
+                    }
                 });
 
                 $("#sprawdz").click(function(){
@@ -46,9 +46,30 @@
                             $("#wygrana").text("Brawo! Zgadłeś w " + proby + " próbach");
                             $("#sprawdz").attr("disabled", "disabled");
                             $("#liczbaOdUzytkownika").attr("disabled", "disabled");
-                        };
-                    };
+                            $("#nowaGra").removeAttr("disabled");
+                        }
+                    }
                 });
+
+                $("#nowaGra").click(function(){
+                    $("#sprawdz").removeAttr("disabled");
+                    $("#liczbaOdUzytkownika").removeAttr("disabled");
+                    proby = 0;
+                    $("#listaProb").empty();
+                    $("#liczbaOdUzytkownika").val("");
+                    $("#nowaGra").attr("disabled", "disabled");
+                    $("#wygrana").text("");
+
+                    let trudnosc = $("#trudnosc").val();
+
+                    if(trudnosc == "latwy"){
+                        liczbaWylosowana = Math.floor(Math.random() * 10) + 1;
+                    }else if(trudnosc == "sredni"){
+                        liczbaWylosowana = Math.floor(Math.random() * 50) + 1;
+                    }else{
+                        liczbaWylosowana = Math.floor(Math.random() * 100) + 1;
+                    }
+                })
             });
         </script>
             
@@ -64,7 +85,7 @@
             <option value="trudny">trudny (1 - 100)</option>
         </select>
         <p>Zgadnij jaka to liczba: <input type="number" id="liczbaOdUzytkownika"></p>
-        <button id="sprawdz">Sprawdz</button>
+        <button id="sprawdz">Sprawdz</button> <button id="nowaGra" disabled>Nowa Gra</button>
         <p id="wygrana"></p>
         <ul id="listaProb">
         </ul>
