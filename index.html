@@ -49,6 +49,7 @@
                             $("#nowaGra").removeAttr("disabled");
                         }
                     }
+                    $("#liczbaOdUzytkownika").val("");
                 });
 
                 $("#nowaGra").click(function(){
@@ -73,21 +74,50 @@
             });
         </script>
             
-        <style>
-
-        </style>
     </head>
+    <style>
+        body{
+            background-color: rgb(53, 53, 53);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #poleGry{
+            background-color: rgb(223, 223, 223);
+            border: 2px solid rgb(255, 0, 0);
+            border-radius: 15px;
+            font-size: medium;
+            padding-left: 20px;
+            padding-right: 20px;
+            text-align: center;
+            width: 400px;
+        }
+
+        #listaProb{
+            text-align: left;
+            list-style-position: inside;
+            padding-left: 110px;
+        }
+    </style>
     <body>
-        <select id="trudnosc">
-            <option value="" selected disabled>Wybierz poziom trudności</option>
-            <option value="latwy">łatwy (1 - 10)</option>
-            <option value="sredni">średni (1 - 50)</option>
-            <option value="trudny">trudny (1 - 100)</option>
-        </select>
-        <p>Zgadnij jaka to liczba: <input type="number" id="liczbaOdUzytkownika"></p>
-        <button id="sprawdz">Sprawdz</button> <button id="nowaGra" disabled>Nowa Gra</button>
-        <p id="wygrana"></p>
-        <ul id="listaProb">
-        </ul>
+        <div id="poleGry">
+            <h1>Zgadnij Liczbę</h1>
+            <select id="trudnosc">
+                <option value="" selected disabled>Wybierz poziom trudności</option>
+                <option value="latwy">łatwy (1 - 10)</option>
+                <option value="sredni">średni (1 - 50)</option>
+                <option value="trudny">trudny (1 - 100)</option>
+            </select>
+            <br>
+            <h4>Zgadnij jaka to liczba: <input type="number" id="liczbaOdUzytkownika"></h4>
+            <br>
+            <button id="sprawdz">Sprawdz</button>
+            <button id="nowaGra" disabled>Nowa Gra</button>
+            <br>
+            <h3 id="wygrana"></h3>
+            <br>
+            <ul id="listaProb"></ul>
+        </div>
     </body>
 </html>
