@@ -6,8 +6,17 @@
         <script>
             $(function(){
                 $("#trudnosc").change(function(){
-                    
-                })
+                    if($(this).val() == "latwy"){
+                        let liczbaWylosowana = Math.floor(Math.random() * 10) + 1;
+                        $("#test").text(liczbaWylosowana);
+                    }else if($(this).val() == "sredni"){
+                        let liczbaWylosowana = Math.floor(Math.random() * 50) + 1;
+                        $("#test").text(liczbaWylosowana);
+                    }else{
+                        let liczbaWylosowana = Math.floor(Math.random() * 100) + 1;
+                        $("#test").text(liczbaWylosowana);
+                    };
+                });
             });
         </script>
             
@@ -21,5 +30,6 @@
             <option value="sredni">średni (1 - 50)</option>
             <option value="trudny">trudny (1 - 100)</option>
         </select>
+        <p id="test"></p>
     </body>
 </html>
