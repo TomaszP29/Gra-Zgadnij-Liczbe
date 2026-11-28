@@ -6,6 +6,7 @@
         <script>
             $(function(){
                 let liczbaWylosowana;
+                let proby = 0;
                 $("#trudnosc").change(function(){
                     let trudnosc = $("#trudnosc").val();
 
@@ -34,11 +35,14 @@
                         alert("Musisz podać liczbę w przedziale od 1 do 100");
                     } else {
                         if(liczbaOdUzytkownika > liczbaWylosowana){
-                            $("#podpowiedzi").text("Za duża");
+                            $("#listaProb").prepend("<li>" + liczbaOdUzytkownika + " - Za duża" + "</li>");
+                            proby++;
                         }else if (liczbaOdUzytkownika < liczbaWylosowana){
-                            $("#podpowiedzi").text("Za mała");
+                            $("#listaProb").prepend("<li>" + liczbaOdUzytkownika + " - Za mała" + "</li>");
+                            proby++;
                         }else{
-                            $("#podpowiedzi").text("Brawo! Zgadłeś w 5 próbach");
+                            proby++;
+                            $("#wygrana").text("Brawo! Zgadłeś w " + proby + " próbach");
                         }
                     }
                 });
@@ -58,6 +62,8 @@
         </select>
         <p>Zgadnij jaka to liczba: <input type="number" id="liczbaOdUzytkownika"></p>
         <button id="sprawdz">Sprawdz</button>
-        <p id="podpowiedzi"></p>
+        <p id="wygrana"></p>
+        <ul id="listaProb">
+        </ul>
     </body>
 </html>
