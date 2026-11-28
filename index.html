@@ -6,16 +6,32 @@
         <script>
             $(function(){
                 $("#trudnosc").change(function(){
-                    if($(this).val() == "latwy"){
+                    let trudnosc = $("#trudnosc").val();
+
+                    if(trudnosc == "latwy"){
                         let liczbaWylosowana = Math.floor(Math.random() * 10) + 1;
-                        $("#test").text(liczbaWylosowana);
-                    }else if($(this).val() == "sredni"){
+                    }else if(trudnosc == "sredni"){
                         let liczbaWylosowana = Math.floor(Math.random() * 50) + 1;
-                        $("#test").text(liczbaWylosowana);
                     }else{
                         let liczbaWylosowana = Math.floor(Math.random() * 100) + 1;
-                        $("#test").text(liczbaWylosowana);
                     };
+                });
+
+                $("#sprawdz").click(function(){
+                    let liczbaOdUzytkownika = $("#liczbaOdUzytkownika").val();
+                    let trudnosc = $("#trudnosc").val();
+
+                    if(liczbaOdUzytkownika === ""){
+                        alert("Pole nie może być puste");
+                    } else if(isNaN(liczbaOdUzytkownika)){
+                        alert("Musisz podać liczbę");
+                    } else if(trudnosc == "latwy" && (liczbaOdUzytkownika < 1 || liczbaOdUzytkownika > 10)){
+                        alert("Musisz podać liczbę w przedziale od 1 do 10");
+                    } else if(trudnosc == "sredni" && (liczbaOdUzytkownika < 1 || liczbaOdUzytkownika > 50)){
+                        alert("Musisz podać liczbę w przedziale od 1 do 50");
+                    } else if(trudnosc == "trudny" && (liczbaOdUzytkownika < 1 || liczbaOdUzytkownika > 100)){
+                        alert("Musisz podać liczbę w przedziale od 1 do 100");
+                    }
                 });
             });
         </script>
@@ -26,10 +42,12 @@
     </head>
     <body>
         <select id="trudnosc">
+            <option value="" selected disabled>Wybierz poziom trudności</option>
             <option value="latwy">łatwy (1 - 10)</option>
             <option value="sredni">średni (1 - 50)</option>
             <option value="trudny">trudny (1 - 100)</option>
         </select>
-        <p id="test"></p>
+        <p>Zgadnij jaka to liczba: <input type="number" id="liczbaOdUzytkownika"></p>
+        <button id="sprawdz">Sprawdz</button>
     </body>
 </html>
